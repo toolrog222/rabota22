@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+
+.app {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.content-wrapper {
+  margin-left: 567px;
+  margin-right: 367px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1200px;
+  width: 100%;
+  padding: 0 20px;
+}
+
+.title {
+  font-size: 64px;
+  font-weight: 700;
+  margin-top: 64px;
+  margin-bottom: 0;
+  color: #000000;
+}
+
+.subtitle {
+  font-size: 21px;
+  font-weight: 400;
+  color: black;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.filters {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 48px;
+  width: 100%;
+}
+
+.filter-group {
+  flex: 0 0 auto;
+}
+
+.filter-group:first-child {
+  margin-right: 20px;
+}
+
+.filter-label {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  color: #818182;
+  margin-bottom: 8px;
+}
+
+.filter-input {
+  width: 452px;
+  height: 38px;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #333333;
+  transition: border-color 0.2s ease;
+}
+
+.filter-input:focus {
+  outline: none;
+  border-color: #666666;
+}
+
+.filter-select {
+  width: 216px;
+  height: 38px;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: 400;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #818182;
+  cursor: pointer;
+}
+
+.filter-select:hover {
+  border-color: #999999;
+}
+
+/* Линия на всю ширину страницы */
+.hr {
+  width: 100vw;
+  height: 1px;
+  background-color: #e0e0e0;
+  margin-left: calc(-50vw + 50%);
+  margin-bottom: 48px;
+  border: none;
+}
+
+.characters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  width: 688px;
+}
+
+.character-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0;
+  background-color: #ffffff;
+  transition: box-shadow 0.2s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Обертка для картинки - может сжиматься */
+.card-image-wrapper {
+  width: 100%;
+  max-height: 250px;
+  min-height: 0;
+  position: relative;
+  background-color: #f5f5f5;
+  flex-shrink: 1;
+  overflow: hidden;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Плейсхолдер пока грузится картинка */
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 150px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Текстовая часть - не сжимается */
+.text-content {
+  flex-shrink: 0;
+}
+
+.character-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 16px 20px 8px 20px;
+  color: #000000;
+}
+
+.character-info {
+  font-size: 14px;
+  color: #555555;
+  margin-bottom: 8px;
+  margin-left: 20px;
+  margin-right: 20px;
+  line-height: 1.4;
+}
+
+.character-info:last-of-type {
+  margin-bottom: 20px;
+}
+
+.label {
+  font-weight: 500;
+  color: #000000;
+  margin-right: 4px;
+}
+
+/* Для случаев, когда карточка очень маленькая */
+@media (max-height: 600px) {
+  .card-image-wrapper {
+    flex-shrink: 2;
+  }
+  
+  .card-image {
+    object-position: center;
+  }
+}
